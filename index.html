@@ -5,175 +5,166 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мини-магазин</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f6f8;
-            color: #333;
-        }
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-        .cart-badge {
-            background-color: #e74c3c;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 25px;
-        }
-        .product-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background-color: #eee;
-        }
-        .product-info {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        .product-title {
-            font-size: 18px;
-            margin: 0 0 10px;
-        }
-        .product-desc {
-            font-size: 14px;
-            color: #666;
-            margin: 0 0 15px;
-            flex-grow: 1;
-        }
-        .product-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-        }
-        .product-price {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .buy-btn {
-            background-color: #27ae60;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.2s;
-        }
-        .buy-btn:hover {
-            background-color: #219150;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f6f8; color: #333; }
+        header { background-color: #2c3e50; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 24px; }
+        .cart-badge { background-color: #e74c3c; padding: 10px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: background 0.2s; user-select: none; }
+        .cart-badge:hover { background-color: #c0392b; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .controls { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .search-input { flex-grow: 1; min-width: 250px; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; }
+        .search-input:focus { border-color: #2c3e50; }
+        .sort-select { padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background-color: white; cursor: pointer; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); display: flex; flex-direction: column; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image { width: 100%; height: 220px; object-fit: contain; background-color: #fff; padding: 15px; box-sizing: border-box; border-bottom: 1px solid #f0f0f0; }
+        .product-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 18px; margin: 0 0 10px; }
+        .product-desc { font-size: 14px; color: #666; margin: 0 0 15px; flex-grow: 1; }
+        .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .product-price { font-size: 18px; font-weight: bold; color: #2c3e50; }
+        .buy-btn { background-color: #27ae60; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 14px; transition: background 0.2s; }
+        .buy-btn:hover { background-color: #219150; }
+        .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .modal-content { background-color: white; padding: 25px; border-radius: 10px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .modal-header h2 { margin: 0; font-size: 20px; }
+        .close-btn { font-size: 24px; cursor: pointer; color: #888; }
+        .close-btn:hover { color: #000; }
+        .cart-items { max-height: 220px; overflow-y: auto; margin-bottom: 15px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f4f4f4; }
+        .remove-btn { background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; margin-left: 10px; }
+        .cart-total { font-size: 18px; font-weight: bold; text-align: right; margin-bottom: 20px; padding-top: 10px; border-top: 2px solid #eee; }
+        .order-form { display: flex; flex-direction: column; gap: 12px; }
+        .order-form input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .checkout-btn { width: 100%; padding: 12px; background-color: #2c3e50; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 5px; }
+        .checkout-btn:hover { background-color: #1a252f; }
     </style>
 </head>
 <body>
-
     <header>
         <h1>Мой Магазин</h1>
-        <div class="cart-badge">Корзина: <span id="cart-count">0</span></div>
+        <div class="cart-badge" onclick="openCart()">Корзина: <span id="cart-count">0</span></div>
     </header>
-
     <div class="container">
-        <div class="products-grid" id="products-container">
-            <!-- Товары добавляются сюда автоматически через скрипт -->
+        <div class="controls">
+            <input type="text" id="search-input" class="search-input" placeholder="Поиск товаров..." oninput="filterAndRender()">
+            <select id="sort-select" class="sort-select" onchange="filterAndRender()">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевые</option>
+                <option value="price-desc">Сначала дорогие</option>
+            </select>
+        </div>
+        <div class="products-grid" id="products-container"></div>
+    </div>
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Оформление заказа</h2>
+                <span class="close-btn" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="cart-items" id="cart-items-list"></div>
+            <div class="cart-total">Итого: <span id="cart-total-price">0</span> ₽</div>
+            <form class="order-form" id="order-form" onsubmit="submitOrder(event)">
+                <input type="text" id="customer-name" placeholder="Ваше имя" required>
+                <input type="tel" id="customer-phone" placeholder="Телефон (+7...)" required>
+                <input type="text" id="customer-address" placeholder="Адрес доставки" required>
+                <button type="submit" class="checkout-btn">Подтвердить заказ</button>
+            </form>
         </div>
     </div>
-
     <script>
-        // Список товаров (можете менять названия, цены и ссылки на фото)
         const products = [
-            {
-                id: 1,
-                title: "Беспроводные наушники",
-                description: "Чистый звук, шумоподавление и до 30 часов работы без подзарядки.",
-                price: 5990,
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0yI8379ZibIHHaMF8k8u6Q6grk_8yCMuNRO4pdvhDUw&s=10"
-            },
-            {
-                id: 2,
-                title: "Умные часы",
-                description: "Отслеживание пульса, шагов, уведомления со смартфона и защита от воды.",
-                price: 8490,
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ705yaWfoXhThZlHBx9clxmCU9MlkLkFV-412v-XFC3A&s=10"
-            },
-            {
-                id: 3,
-                title: "Механическая клавиатура",
-                description: "Компактная игровая клавиатура с RGB-подсветкой и тактильными переключателями.",
-                price: 4500,
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZU4fAJwTE80_EBaxpWHZCNLRf5vqkXohmyHaURbR4Ew&s=10"
-            },
-            {
-                id: 4,
-                title: "Рюкзак для ноутбука",
-                description: "Влагозащитная ткань, отделение для ноутбука до 15.6 дюймов и USB-порт.",
-                price: 3200,
-                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2SMsFUa5qGrL5KF-mkB6dr1eAwxXZ0XVswOBIVqJUkg&s=10"
-            }
+            { id: 1, title: "Беспроводные наушники", description: "Чистый звук, шумоподавление и до 30 часов работы без подзарядки.", price: 5990, image: "1.jpg" },
+            { id: 2, title: "Умные часы", description: "Отслеживание пульса, шагов, уведомления со смартфона и защита от воды.", price: 8490, image: "2.jpg" },
+            { id: 3, title: "Механическая клавиатура", description: "Компактная игровая клавиатура с RGB-подсветкой и тактильными переключателями.", price: 4500, image: "3.jpg" },
+            { id: 4, title: "Рюкзак для ноутбука", description: "Влагозащитная ткань, отделение для ноутбука до 15.6 дюймов и USB-порт.", price: 3200, image: "4.jpg" }
         ];
-
         const container = document.getElementById('products-container');
         const cartCountEl = document.getElementById('cart-count');
-        let cartCount = 0;
-
-        // Отрисовка карточек товаров
-        products.forEach(product => {
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                <img src="${product.image}" alt="${product.title}" class="product-image">
-                <div class="product-info">
-                    <h3 class="product-title">${product.title}</h3>
-                    <p class="product-desc">${product.description}</p>
-                    <div class="product-bottom">
-                        <span class="product-price">${product.price.toLocaleString('ru-RU')} ₽</span>
-                        <button class="buy-btn" onclick="addToCart('${product.title}')">В корзину</button>
-                    </div>
-                </div>
-            `;
-            container.appendChild(card);
-        });
-
-        // Добавление в корзину
-        function addToCart(title) {
-            cartCount++;
-            cartCountEl.textContent = cartCount;
+        const cartModal = document.getElementById('cart-modal');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const orderForm = document.getElementById('order-form');
+        let cart = JSON.parse(localStorage.getItem('myShopCart')) || [];
+        function filterAndRender() {
+            const searchText = document.getElementById('search-input').value.toLowerCase();
+            const sortType = document.getElementById('sort-select').value;
+            let filtered = products.filter(p => p.title.toLowerCase().includes(searchText) || p.description.toLowerCase().includes(searchText));
+            if (sortType === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortType === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            renderProducts(filtered);
         }
-    </script>
-
-</body>
-</html>
+        function renderProducts(items) {
+            container.innerHTML = '';
+            if (items.length === 0) {
+                container.innerHTML = '<p>Ничего не найдено.</p>';
+                return;
+            }
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `<img src="${product.image}" alt="${product.title}" class="product-image" onerror="this.src='https://placeholder.com'"><div class="product-info"><h3 class="product-title">${product.title}</h3><p class="product-desc">${product.description}</p><div class="product-bottom"><span class="product-price">${product.price.toLocaleString('ru-RU')} ₽</span><button class="buy-btn" onclick="addToCart(${product.id})">В корзину</button></div></div>`;
+                container.appendChild(card);
+            });
+        }
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                saveAndUpdateCart();
+            }
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveAndUpdateCart();
+        }
+        function saveAndUpdateCart() {
+            localStorage.setItem('myShopCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+        function updateCartUI() {
+            cartCountEl.textContent = cart.length;
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<p>Корзина пока пуста</p>';
+                cartTotalPrice.textContent = '0';
+                orderForm.style.display = 'none';
+                return;
+            }
+            orderForm.style.display = 'flex';
+            cartItemsList.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `<span>${item.title}</span><div><strong>${item.price.toLocaleString('ru-RU')} ₽</strong><button class="remove-btn" onclick="removeFromCart(${index})">X</button></div>`;
+Используйте код с осторожностью.
+cartItemsList.appendChild(itemEl);
+});
+cartTotalPrice.textContent = total.toLocaleString('ru-RU');
+}
+function openCart() {
+updateCartUI();
+cartModal.style.display = 'flex';
+}
+function closeCart() {
+cartModal.style.display = 'none';
+}
+function submitOrder(event) {
+event.preventDefault();
+const name = document.getElementById('customer-name').value;
+const phone = document.getElementById('customer-phone').value;
+const address = document.getElementById('customer-address').value;
+alert(Спасибо, ${name}!\nВаш заказ на сумму ${cartTotalPrice.textContent} ₽ принят.\nДоставка по адресу: ${address}\nМы свяжемся с вами по номеру ${phone}.);
+cart = [];
+saveAndUpdateCart();
+orderForm.reset();
+closeCart();
+}
+window.onclick = function(event) {
+if (event.target === cartModal) closeCart();
+}
+filterAndRender();
+updateCartUI();
