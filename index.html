@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мини-магазин</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .cart-badge {
+            background-color: #e74c3c;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-title {
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 15px;
+            flex-grow: 1;
+        }
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .buy-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .buy-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Мой Магазин</h1>
+        <div class="cart-badge">Корзина: <span id="cart-count">0</span></div>
+    </header>
+
+    <div class="container">
+        <div class="products-grid" id="products-container">
+            <!-- Товары добавляются сюда автоматически через скрипт -->
+        </div>
+    </div>
+
+    <script>
+        // Список товаров (можете менять названия, цены и ссылки на фото)
+        const products = [
+            {
+                id: 1,
+                title: "Беспроводные наушники",
+                description: "Чистый звук, шумоподавление и до 30 часов работы без подзарядки.",
+                price: 5990,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 2,
+                title: "Умные часы",
+                description: "Отслеживание пульса, шагов, уведомления со смартфона и защита от воды.",
+                price: 8490,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                title: "Механическая клавиатура",
+                description: "Компактная игровая клавиатура с RGB-подсветкой и тактильными переключателями.",
+                price: 4500,
+                image: "https://unsplash.com"
+            },
+            {
+                id: 4,
+                title: "Рюкзак для ноутбука",
+                description: "Влагозащитная ткань, отделение для ноутбука до 15.6 дюймов и USB-порт.",
+                price: 3200,
+                image: "https://unsplash.com"
+            }
+        ];
+
+        const container = document.getElementById('products-container');
+        const cartCountEl = document.getElementById('cart-count');
+        let cartCount = 0;
+
+        // Отрисовка карточек товаров
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.title}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">${product.title}</h3>
+                    <p class="product-desc">${product.description}</p>
+                    <div class="product-bottom">
+                        <span class="product-price">${product.price.toLocaleString('ru-RU')} ₽</span>
+                        <button class="buy-btn" onclick="addToCart('${product.title}')">В корзину</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Добавление в корзину
+        function addToCart(title) {
+            cartCount++;
+            cartCountEl.textContent = cartCount;
+        }
+    </script>
+
+</body>
+</html>
